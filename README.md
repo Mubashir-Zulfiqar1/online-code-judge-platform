@@ -3,6 +3,7 @@
 **Group members**
 - Mubashir Zulfiqar — SAP 60966
 - Amjad Ali Azmat — SAP 47710
+  
 
 AI Driven Software Development — Assignment 2 (Sir Hisham).
 Almost-working Online Code Judge: admin / teacher (judge) / student roles,
@@ -18,7 +19,7 @@ docker compose up --build
 # in another terminal:
 docker compose exec web python -m app.seed
 ```
-
+testing and documentation __ amjad ali
 - Web app: http://localhost:8000  ·  Health: http://localhost:8000/health
 - Mail catcher (Mailpit): http://localhost:8025
 
