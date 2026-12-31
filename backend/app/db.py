@@ -15,9 +15,14 @@ class Base(DeclarativeBase):
 
 
 def make_engine(database_url: str):
-    kwargs: dict = {"pool_pre_ping": True, "future": True}
+    # Sized for the 50-concurrent-student target (Phase 8 simulation
+    # exhausted the default 5+10 pool).
+    kwargs: dict = {"pool_pre_ping": True, "future": True,
+                    "pool_size": 25, "max_overflow": 25,
+                    "pool_timeout": 60}
     if database_url.startswith("sqlite"):
-        kwargs["connect_args"] = {"check_same_thread": False}
+        kwargs["connect_args"] = {"check_same_thread": False,
+                                  "timeout": 60}
     return create_engine(database_url, **kwargs)
 
 

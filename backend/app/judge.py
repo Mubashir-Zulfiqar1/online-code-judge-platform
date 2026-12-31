@@ -16,6 +16,8 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import time
 from dataclasses import dataclass, field
 from enum import Enum
@@ -149,8 +151,9 @@ def _run_case(lang: dict, tmp: str, case: TestCase, time_limit_s: float,
     environment carries no secrets, only PATH and a temp HOME.
     """
     started = time.monotonic()
-    out_path = os.path.join(tmp, ".stdout")
-    err_path = os.path.join(tmp, ".stderr")
+    tag = f"{os.getpid()}-{threading.get_ident()}"
+    out_path = os.path.join(tmp, f".stdout-{tag}")
+    err_path = os.path.join(tmp, f".stderr-{tag}")
     timed_out = False
     returncode = 0
     try:
@@ -240,8 +243,13 @@ def judge_submission(language: str, code: str, cases: list[TestCase],
                                     stderr=(comp.stderr[:4000]
                                             if c.is_public else None),
                                     test_case_id=c.id) for c in cases])
-            results = [_run_case(lang, tmp, c, time_limit_s, memory_mb,
-                                 output_limit, compare_mode) for c in cases]
+            # Cases run in parallel (Phase 8: keeps median
+            # submit-to-verdict under target at 50 concurrent users).
+            with ThreadPoolExecutor(max_workers=min(4, len(cases))) as pool:
+                results = list(pool.map(
+                    lambda c: _run_case(lang, tmp, c, time_limit_s,
+                                        memory_mb, output_limit,
+                                        compare_mode), cases))
     except Exception:
         return _all(Verdict.INTERNAL_ERROR, cases)
 

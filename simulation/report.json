@@ -1,0 +1,515 @@
+{
+  "users": 50,
+  "completed": 50,
+  "errors": [],
+  "verdicts_correct": 50,
+  "wall_time_s": 24.535,
+  "submit_to_verdict_s": {
+    "median": 10.493,
+    "p95": 18.575,
+    "max": 19.381,
+    "target_median_under_10s": false
+  },
+  "results": [
+    {
+      "user": 0,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.5771418469998935,
+      "run_s": 1.8377337120000448,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 16.585,
+      "correct": true
+    },
+    {
+      "user": 1,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.500894296000297,
+      "run_s": 0.89844257499999,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 8.905,
+      "correct": true
+    },
+    {
+      "user": 2,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.8926996519999193,
+      "run_s": 1.1035800579998067,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 11.538,
+      "correct": true
+    },
+    {
+      "user": 3,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.09372813800018776,
+      "run_s": 0.6632906899999398,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 10.11,
+      "correct": true
+    },
+    {
+      "user": 4,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 2.2184234779997496,
+      "run_s": 0.5890014319998045,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 18.704,
+      "correct": true
+    },
+    {
+      "user": 5,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.27317107899989423,
+      "run_s": 0.33722672599969883,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 5.621,
+      "correct": true
+    },
+    {
+      "user": 6,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.256535840000197,
+      "run_s": 1.1697424710000632,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 10.603,
+      "correct": true
+    },
+    {
+      "user": 7,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.050097637999897415,
+      "run_s": 0.27927444199985985,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 5.019,
+      "correct": true
+    },
+    {
+      "user": 8,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.31739225299998,
+      "run_s": 0.09424108699977296,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 8.594,
+      "correct": true
+    },
+    {
+      "user": 9,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 1.782182955999815,
+      "run_s": 0.9129621960000804,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 9.8,
+      "correct": true
+    },
+    {
+      "user": 10,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.3751461419997213,
+      "run_s": 0.13579511500029184,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 18.575,
+      "correct": true
+    },
+    {
+      "user": 11,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.3949579499999345,
+      "run_s": 0.8299458950000371,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 5.484,
+      "correct": true
+    },
+    {
+      "user": 12,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.0690911020001295,
+      "run_s": 0.9031507479999163,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 18.199,
+      "correct": true
+    },
+    {
+      "user": 13,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 2.199902462999944,
+      "run_s": 1.5259235920002538,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 1.284,
+      "correct": true
+    },
+    {
+      "user": 14,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.42722533599999224,
+      "run_s": 0.4757784910002556,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 15.611,
+      "correct": true
+    },
+    {
+      "user": 15,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.253941673999634,
+      "run_s": 0.30450931400037007,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 10.383,
+      "correct": true
+    },
+    {
+      "user": 16,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.5951080009999714,
+      "run_s": 0.5902998679998746,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 17.729,
+      "correct": true
+    },
+    {
+      "user": 17,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.016215172000102,
+      "run_s": 2.0345205050002733,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 4.692,
+      "correct": true
+    },
+    {
+      "user": 18,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.7965420850000555,
+      "run_s": 0.7089783920000627,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 8.387,
+      "correct": true
+    },
+    {
+      "user": 19,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.9959592280001743,
+      "run_s": 0.8236791970002741,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 10.685,
+      "correct": true
+    },
+    {
+      "user": 20,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.973921935999897,
+      "run_s": 0.9154187160002039,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 15.296,
+      "correct": true
+    },
+    {
+      "user": 21,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.11092362700037484,
+      "run_s": 0.3886676659999466,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 2.137,
+      "correct": true
+    },
+    {
+      "user": 22,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 2.1221477630001573,
+      "run_s": 0.3063270770003328,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 17.198,
+      "correct": true
+    },
+    {
+      "user": 23,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.3876031029999467,
+      "run_s": 0.20611356400013392,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 12.199,
+      "correct": true
+    },
+    {
+      "user": 24,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.4647283270001026,
+      "run_s": 0.45093984200002524,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 19.381,
+      "correct": true
+    },
+    {
+      "user": 25,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.6229782100003831,
+      "run_s": 0.5885568970002168,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 15.803,
+      "correct": true
+    },
+    {
+      "user": 26,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.6416223900000659,
+      "run_s": 0.36721318699983385,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 7.766,
+      "correct": true
+    },
+    {
+      "user": 27,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.4108532710001782,
+      "run_s": 1.0695928939999249,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 10.848,
+      "correct": true
+    },
+    {
+      "user": 28,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.7429718749999665,
+      "run_s": 0.9817318959999284,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 8.378,
+      "correct": true
+    },
+    {
+      "user": 29,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.18796079100002316,
+      "run_s": 0.42592965600033494,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 12.993,
+      "correct": true
+    },
+    {
+      "user": 30,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.49978564499997447,
+      "run_s": 1.6823873280000043,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 3.996,
+      "correct": true
+    },
+    {
+      "user": 31,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.6141854289999173,
+      "run_s": 0.31186939100007294,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 13.699,
+      "correct": true
+    },
+    {
+      "user": 32,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.3011430029996518,
+      "run_s": 0.527776234999692,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 4.787,
+      "correct": true
+    },
+    {
+      "user": 33,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.13088478999998188,
+      "run_s": 0.7894068460000199,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 14.705,
+      "correct": true
+    },
+    {
+      "user": 34,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.6275001449998854,
+      "run_s": 0.3124516319999202,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 12.555,
+      "correct": true
+    },
+    {
+      "user": 35,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.7053716579998763,
+      "run_s": 0.4127914050000072,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 7.181,
+      "correct": true
+    },
+    {
+      "user": 36,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.4337470860000394,
+      "run_s": 0.8624357359999522,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 8.9,
+      "correct": true
+    },
+    {
+      "user": 37,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.2892621630003305,
+      "run_s": 0.4029778740000438,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 12.107,
+      "correct": true
+    },
+    {
+      "user": 38,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.8197273569999197,
+      "run_s": 0.4051628770002935,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 0.788,
+      "correct": true
+    },
+    {
+      "user": 39,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.1873534119999931,
+      "run_s": 0.17715151900029014,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 0.729,
+      "correct": true
+    },
+    {
+      "user": 40,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.1342638419996547,
+      "run_s": 0.2980784209999001,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 15.601,
+      "correct": true
+    },
+    {
+      "user": 41,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.5386738500001229,
+      "run_s": 0.9134962359999008,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 6.122,
+      "correct": true
+    },
+    {
+      "user": 42,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.223643895999885,
+      "run_s": 0.3750939719998314,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 8.923,
+      "correct": true
+    },
+    {
+      "user": 43,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 1.30551351000031,
+      "run_s": 0.9074449409999943,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 3.282,
+      "correct": true
+    },
+    {
+      "user": 44,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.14062852599954567,
+      "run_s": 0.0916599900001529,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 2.271,
+      "correct": true
+    },
+    {
+      "user": 45,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.09307500000022628,
+      "run_s": 0.832397717999811,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 11.514,
+      "correct": true
+    },
+    {
+      "user": 46,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.6307850060002238,
+      "run_s": 0.8850185249998503,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 3.609,
+      "correct": true
+    },
+    {
+      "user": 47,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.14305000400008794,
+      "run_s": 0.34691415799989045,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 13.324,
+      "correct": true
+    },
+    {
+      "user": 48,
+      "expected": "Accepted",
+      "error": null,
+      "list_s": 0.23534447300016836,
+      "run_s": 0.8597656450001523,
+      "verdict": "Accepted",
+      "submit_to_verdict_s": 12.792,
+      "correct": true
+    },
+    {
+      "user": 49,
+      "expected": "Wrong Answer",
+      "error": null,
+      "list_s": 0.911703880999994,
+      "run_s": 0.3129206149997117,
+      "verdict": "Wrong Answer",
+      "submit_to_verdict_s": 16.365,
+      "correct": true
+    }
+  ]
+}

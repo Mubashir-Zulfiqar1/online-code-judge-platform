@@ -31,4 +31,4 @@ Frontend: `cd frontend && npm run build`
 
 ## Docs
 See `docs/ARCHITECTURE.md`, `../PHASES.md`, `../ANALYSIS.md`, `../PRD.md`.
-Phases 1-7 implemented; phases 8-10 not started. CI: .github/workflows/ci.yml (lint, tests + 70% coverage gate, dependency/image scans, AI-judge smoke step, ZAP baseline, image publish from main only). Security notes: docs/SECURITY.md.
+Phases 1-8 implemented; phases 9-10 not started. Simulation: simulation/simulate.py, report docs/SIMULATION.md. CI: .github/workflows/ci.yml (lint, tests + 70% coverage gate, dependency/image scans, AI-judge smoke step, ZAP baseline, image publish from main only). Security notes: docs/SECURITY.md.
