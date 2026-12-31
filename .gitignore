@@ -5,3 +5,6 @@ __pycache__/
 .env
 .venv/
 *.db
+coverage.xml
+.coverage
+*.tsbuildinfo

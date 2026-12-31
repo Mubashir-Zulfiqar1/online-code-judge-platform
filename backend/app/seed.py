@@ -86,7 +86,8 @@ PROBLEMS = [
      [("madam\n", "Yes"), ("hello\n", "No"), ("Racecar\n", "Yes"),
       ("abc\n", "No"), ("a\n", "Yes"), ("abba\n", "Yes"), ("abca\n", "No"),
       ("Level\n", "Yes"), ("python\n", "No"), ("noon\n", "Yes")]),
-    ("Sort Numbers", "First line: n. Second line: n integers. Print them sorted ascending, space-separated.",
+    ("Sort Numbers", "First line: n. Second line: n integers. "
+      "Print them sorted ascending, space-separated.",
      "medium",
      "n=int(input())\nprint(' '.join(map(str,sorted(map(int,input().split())))))\n",
      "n = int(input())\nnums = list(map(int, input().split()))\n",

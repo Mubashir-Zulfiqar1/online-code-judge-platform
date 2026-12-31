@@ -1,0 +1,102 @@
+name: CI
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check app tests
+      - name: Tests with coverage gate (70%)
+        run: pytest -q --cov=app --cov-report=xml --cov-fail-under=70
+      - name: Dependency vulnerability scan
+        run: pip-audit -r requirements.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: coverage, path: backend/coverage.xml}
+
+  ai-judge-smoke:
+    # AI-powered pipeline step: runs the platform AI judge over sample
+    # submissions and fails if hard-coded code is not flagged or a clean
+    # solution is not scored. Uses the built-in heuristic assessor when
+    # no LLM endpoint secret is configured.
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: backend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python ../scripts/ai_judge_smoke.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: frontend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20", cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t online-code-judge-backend ./backend
+      - name: Build frontend image
+        run: docker build -t online-code-judge-frontend ./frontend
+      - name: Image vulnerability scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: online-code-judge-backend
+          severity: CRITICAL,HIGH
+          exit-code: "0"
+      - name: Publish images (main only, after tests pass)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          for img in backend frontend; do
+            docker tag online-code-judge-$img ghcr.io/${{ github.repository }}-$img:latest
+            docker push ghcr.io/${{ github.repository }}-$img:latest
+          done
+
+  zap-baseline:
+    runs-on: ubuntu-latest
+    needs: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r backend/requirements.txt
+      - name: Start API (SQLite dev mode)
+        run: |
+          cd backend && DATABASE_URL=sqlite:///./ci.db SEED_DEMO=true \
+            nohup uvicorn app.main:app --port 8000 > /tmp/api.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:8000/health && break; sleep 2; done
+      - name: OWASP ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: http://localhost:8000
+          fail_action: false
+          allow_issue_writing: false
