@@ -12,6 +12,7 @@ never given the hidden expected output — comparison happens here.
 from __future__ import annotations
 
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -132,43 +133,79 @@ def _limits(memory_mb: int, cpu_s: int):
         resource.setrlimit(resource.RLIMIT_CPU, (cpu_s, cpu_s + 1))
         resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
         resource.setrlimit(resource.RLIMIT_FSIZE, (10 * 1024 * 1024,) * 2)
+        resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     return apply if os.name == "posix" else None
 
 
 def _run_case(lang: dict, tmp: str, case: TestCase, time_limit_s: float,
               memory_mb: int, output_limit: int,
               compare_mode: str) -> CaseResult:
+    """Run one case in its own process group with capped output files.
+
+    Phase 7 hardening: stdout/stderr go to files bounded by RLIMIT_FSIZE
+    so a flooding program cannot exhaust worker memory; on timeout the
+    whole process group is killed (children/forks included); the child
+    environment carries no secrets, only PATH and a temp HOME.
+    """
     started = time.monotonic()
+    out_path = os.path.join(tmp, ".stdout")
+    err_path = os.path.join(tmp, ".stderr")
+    timed_out = False
+    returncode = 0
     try:
-        proc = subprocess.run(
-            lang["run"], cwd=tmp, input=case.stdin,
-            capture_output=True, text=True, timeout=time_limit_s,
-            preexec_fn=_limits(memory_mb, max(1, int(time_limit_s) + 1)),
-            env={"PATH": os.environ.get("PATH", "")})
-    except subprocess.TimeoutExpired:
+        with open(out_path, "wb") as out_f, open(err_path, "wb") as err_f:
+            proc = subprocess.Popen(
+                lang["run"], cwd=tmp, stdin=subprocess.PIPE,
+                stdout=out_f, stderr=err_f, text=True,
+                start_new_session=True,
+                preexec_fn=_limits(memory_mb, max(1, int(time_limit_s) + 1)),
+                env={"PATH": os.environ.get("PATH", ""), "HOME": tmp,
+                     "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1"})
+            try:
+                proc.communicate(input=case.stdin, timeout=time_limit_s)
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except (ProcessLookupError, PermissionError):
+                    proc.kill()
+                proc.wait()
+            returncode = proc.returncode or 0
+    except Exception:
+        return CaseResult(Verdict.INTERNAL_ERROR, case.is_public,
+                          test_case_id=case.id)
+    runtime_ms = int((time.monotonic() - started) * 1000)
+    if timed_out:
         return CaseResult(Verdict.TIME_LIMIT, case.is_public,
                           runtime_ms=int(time_limit_s * 1000),
                           test_case_id=case.id)
-    runtime_ms = int((time.monotonic() - started) * 1000)
-    if len(proc.stdout) > output_limit:
+    def _read(path: str, cap: int) -> str:
+        try:
+            with open(path, "rb") as f:
+                return f.read(cap).decode("utf-8", "replace")
+        except OSError:
+            return ""
+    stdout = _read(out_path, output_limit + 1)
+    stderr = _read(err_path, 65536)
+    if len(stdout) > output_limit:
         return CaseResult(Verdict.OUTPUT_LIMIT, case.is_public,
                           runtime_ms=runtime_ms, test_case_id=case.id)
-    if proc.returncode != 0:
+    if returncode != 0:
         verdict = (Verdict.MEMORY_LIMIT
-                   if "MemoryError" in proc.stderr
-                   or "bad_alloc" in proc.stderr
-                   or "OutOfMemoryError" in proc.stderr
+                   if "MemoryError" in stderr or "bad_alloc" in stderr
+                   or "OutOfMemoryError" in stderr
                    else Verdict.RUNTIME_ERROR)
         return CaseResult(
             verdict, case.is_public, runtime_ms=runtime_ms,
-            stderr=proc.stderr[:4000] if case.is_public else None,
+            stderr=stderr[:4000] if case.is_public else None,
             test_case_id=case.id)
-    ok = outputs_match(proc.stdout, case.expected, compare_mode)
+    ok = outputs_match(stdout, case.expected, compare_mode)
     return CaseResult(
         Verdict.ACCEPTED if ok else Verdict.WRONG_ANSWER,
         case.is_public,
         points_earned=case.points if ok else 0.0,
-        stdout=proc.stdout[:4000] if case.is_public else None,
+        stdout=stdout[:4000] if case.is_public else None,
         runtime_ms=runtime_ms, test_case_id=case.id)
 
 

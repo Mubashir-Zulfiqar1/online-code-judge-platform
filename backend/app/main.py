@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import io
+import time
 import secrets
 import string
 from collections import Counter
@@ -39,8 +40,33 @@ def create_app(settings: Settings | None = None,
     app.state.engine = engine
     app.state.SessionLocal = SessionLocal
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
-                       allow_credentials=True, allow_methods=["*"],
-                       allow_headers=["*"])
+                       allow_credentials=True,
+                       allow_methods=["GET", "POST", "PATCH", "DELETE"],
+                       allow_headers=["Authorization", "Content-Type"])
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault(
+            "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+        response.headers.setdefault("Cache-Control", "no-store")
+        return response
+
+    # Simple in-memory login throttle: 10 failed attempts / 5 min per
+    # email+IP, then 429. (Single-instance; move to Redis when scaled.)
+    _login_failures: dict[str, list[float]] = {}
+
+    def throttle_login(request: Request, email: str) -> str:
+        key = f"{request.client.host if request.client else '?'}:{email.lower()}"
+        now = time.monotonic()
+        hits = [t for t in _login_failures.get(key, []) if now - t < 300]
+        _login_failures[key] = hits
+        if len(hits) >= 10:
+            raise HTTPException(429, "too many login attempts, try again later")
+        return key
 
     if settings.seed_demo:
         from .seed import seed_all
@@ -131,19 +157,26 @@ def create_app(settings: Settings | None = None,
         db.commit()
         return token_for(user)
 
-    def _login(body: schemas.LoginIn, db: Session) -> models.User:
+    def _login(body: schemas.LoginIn, db: Session,
+               request: Request | None = None) -> models.User:
+        key = throttle_login(request, body.email) if request else None
         user = db.scalar(select(models.User).where(
             models.User.email == body.email.lower()))
         if user is None or not security.verify_password(
                 body.password, user.password_hash):
+            if key:
+                _login_failures.setdefault(key, []).append(time.monotonic())
             raise HTTPException(401, "invalid email or password")
+        if key:
+            _login_failures.pop(key, None)
         if not user.is_active:
             raise HTTPException(403, "account disabled")
         return user
 
     @app.post("/api/auth/login")
-    def login(body: schemas.LoginIn, db: Session = Depends(get_db)):
-        user = _login(body, db)
+    def login(body: schemas.LoginIn, request: Request,
+              db: Session = Depends(get_db)):
+        user = _login(body, db, request)
         if user.role == "admin":
             raise HTTPException(403, "admins must use /api/auth/admin/login")
         services.audit(db, user.id, "auth.login", "user", user.id)
@@ -151,8 +184,9 @@ def create_app(settings: Settings | None = None,
         return token_for(user)
 
     @app.post("/api/auth/admin/login")
-    def admin_login(body: schemas.LoginIn, db: Session = Depends(get_db)):
-        user = _login(body, db)
+    def admin_login(body: schemas.LoginIn, request: Request,
+                    db: Session = Depends(get_db)):
+        user = _login(body, db, request)
         if user.role != "admin":
             raise HTTPException(403, "not an admin account")
         services.audit(db, user.id, "auth.admin_login", "user", user.id)

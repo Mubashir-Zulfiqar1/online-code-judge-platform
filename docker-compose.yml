@@ -34,7 +34,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
       REDIS_URL: redis://redis:6379/0
     depends_on: [backend, postgres, redis]
-    networks: [internal]
+    networks: [default, internal]
   postgres:
     image: postgres:16-alpine
     environment:
@@ -42,6 +42,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-judge_dev_password}
       POSTGRES_DB: ${POSTGRES_DB:-judge}
     volumes: [postgres-data:/var/lib/postgresql/data]
+    networks: [default, internal]
     ports: ["5432:5432"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-judge}"]
@@ -51,6 +52,7 @@ services:
   redis:
     image: redis:7-alpine
     ports: ["6379:6379"]
+    networks: [default, internal]
   mailpit:
     image: axllent/mailpit:latest
     ports: ["8025:8025", "1025:1025"]
