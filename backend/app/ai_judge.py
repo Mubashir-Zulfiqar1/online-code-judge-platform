@@ -76,7 +76,6 @@ def heuristic_assessment(code: str, verdict: str) -> dict:
                        "BufferedReader", "sys.stdin"))
     hard_coded = len(literals) >= 1 and not reads_input
     suspicious = hard_coded or branches_on_input >= 4
-    lines = [ln for ln in code.splitlines() if ln.strip()]
     score = 70.0
     if verdict == "Accepted":
         score = 85.0
@@ -84,8 +83,9 @@ def heuristic_assessment(code: str, verdict: str) -> dict:
         score = 10.0
     elif suspicious:
         score = 40.0
-    if len(lines) <= 2 and not hard_coded:
-        score = min(score, 60.0)
+    # No line-count/verbosity adjustment: a Phase 9 fairness audit found
+    # compact correct code scored 60 vs 85 for verbose code. Style must
+    # not change the assessment; only verdict and honesty signals do.
     feedback = (
         "Solution looks hard-coded: it prints fixed answers without "
         "reading input." if hard_coded else
